@@ -12,7 +12,7 @@ class HostTests(TestCase):
         module = importlib.util.module_from_spec(spec)
         sys.modules[spec.name] = module
         spec.loader.exec_module(module)
-        self.assertEqual(len(module.NODE_CLASS_MAPPINGS), 9)
+        self.assertEqual(len(module.NODE_CLASS_MAPPINGS), 12)
         query = module.NODE_CLASS_MAPPINGS["AceMusicRetrieve"]
         self.assertIn("task_id", query.INPUT_TYPES()["required"])
         with patch(

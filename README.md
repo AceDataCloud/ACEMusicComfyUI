@@ -11,7 +11,8 @@ Sign in to [Applications](https://platform.acedata.cloud/console/applications). 
 
 | Action | Inputs or result |
 | --- | --- |
-| Create song from idea | Prompt and optional ACE Music model. |
+| Create song from idea | Prompt and optional model. For v1.1 reference generation supply the returned asset ID and type together. |
+| Import / get / list reference assets | Import an enabled MIDI, image or video URL, then use an owned asset ID or paginated history for free reads. |
 | Create song from lyrics | Lyrics, style and title. |
 | Import reference MP3 | Public HTTPS MP3 URL. Save the delivered track ID. |
 | Cover a track | One owned track ID, lyrics and style. |

@@ -37,7 +37,11 @@ class AceMusicGenerate(AceMusicNode):
     def INPUT_TYPES(cls):
         return {
             "required": {"prompt": ("STRING", {"multiline": True, "default": ""})},
-            "optional": {"model": (["acemusic-v1.1", "acemusic-v1"], {})},
+            "optional": {
+                "model": (["acemusic-v1.1", "acemusic-v1"], {}),
+                "asset_id": ("STRING", {"default": ""}),
+                "asset_type": (["", "midi", "image", "video"], {}),
+            },
         }
 
 
@@ -166,6 +170,46 @@ class AceMusicHistory(TaskReadNode):
         return {
             "required": {},
             "optional": {
+                "page": ("INT", {"default": 1, "min": 1, "max": 10001}),
+                "page_size": ("INT", {"default": 20, "min": 1, "max": 100}),
+            },
+        }
+
+
+class AceMusicUploadAsset(AceMusicNode):
+    operation = "upload_asset"
+    DESCRIPTION = "Import a MIDI, image or video asset for a separate fee. Keep the original task ID."
+
+    @classmethod
+    def INPUT_TYPES(cls):
+        return {
+            "required": {
+                "type": (["midi", "image", "video"], {}),
+                "url": ("STRING", {"default": ""}),
+            },
+            "optional": {"name": ("STRING", {"default": ""})},
+        }
+
+
+class AceMusicGetAsset(TaskReadNode):
+    operation = "get_asset"
+    DESCRIPTION = "Read an owned reference by asset ID."
+
+    @classmethod
+    def INPUT_TYPES(cls):
+        return {"required": {"id": ("STRING", {"default": ""})}}
+
+
+class AceMusicListAssets(TaskReadNode):
+    operation = "list_assets"
+    DESCRIPTION = "Read a page of owned reference assets for free."
+
+    @classmethod
+    def INPUT_TYPES(cls):
+        return {
+            "required": {},
+            "optional": {
+                "type": (["", "midi", "image", "video"], {}),
                 "page": ("INT", {"default": 1, "min": 1, "max": 10001}),
                 "page_size": ("INT", {"default": 20, "min": 1, "max": 100}),
             },
