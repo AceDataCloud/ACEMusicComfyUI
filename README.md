@@ -1,5 +1,7 @@
 # ACE Music for ComfyUI
 
+This source targets **0.2.1**; check [GitHub Releases](https://github.com/AceDataCloud/ACEMusicComfyUI/releases) for its author ZIP. As of 2026-12-03, the separate Registry version **0.1.1** is Active. An author ZIP does not imply Registry approval.
+
 Clone this repository into ComfyUI/custom_nodes, install requirements.txt in the ComfyUI Python environment, set ACEDATACLOUD_API_TOKEN on the ComfyUI server and restart it.
 
 ```sh
